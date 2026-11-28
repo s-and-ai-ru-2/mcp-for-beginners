@@ -1345,6 +1345,13 @@ After completing this lab, you should have:
 ✅ **Performance Monitoring**: Comprehensive metrics collection and alerting  
 ✅ **Security Configuration**: Production-grade security policies and network isolation  
 
+## 🧪 Applied Labs
+
+### [Applied Lab R49-T047: Typed Tool Dispatch — Failure and Recovery](./applied-labs/r49-t047/README.md)
+- **Student:** Amrit Sagar (2601010026)
+- **Scope:** Demonstrates typed tool dispatch for `add(a,b)` and `multiply(a,b)` through an explicit allowlist, numeric validation, structured error responses, and seamless recovery on subsequent requests.
+- **Verification:** Run `python3 -m unittest discover -s 11-MCPServerHandsOnLabs/10-Deployment/applied-labs/r49-t047 -p "test_*.py"`
+
 ## 🚀 What's Next
 
 Continue with **[Lab 11: Monitoring and Observability](../11-Monitoring/README.md)** to:
