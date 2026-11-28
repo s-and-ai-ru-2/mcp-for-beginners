@@ -1,0 +1,33 @@
+=== R49-T046 Automated Verification Check ===
+Date: Sat Nov 28 12:59:51 IST 2026
+Tool Versions:
+Python 3.15.2
+git version 2.55.0
+
+--- Running Unit Test Suite ---
+test_baseline_refactored_equivalence (test_example.TestClientConfigValidation.test_baseline_refactored_equivalence)
+Prove before/after equivalence on the fixture between baseline and refactored code. ... ok
+test_invalid_args_element_type_fails (test_example.TestClientConfigValidation.test_invalid_args_element_type_fails)
+Argument array containing non-string items fails with TypeError. ... ok
+test_invalid_env_type_fails (test_example.TestClientConfigValidation.test_invalid_env_type_fails)
+Passing non-dictionary env fails with TypeError. ... ok
+test_minimal_valid_configuration (test_example.TestClientConfigValidation.test_minimal_valid_configuration)
+Command only without args or env is valid. ... ok
+test_missing_command_fails (test_example.TestClientConfigValidation.test_missing_command_fails)
+Missing or empty command fails with ValidationError. ... ok
+test_non_dict_config_fails (test_example.TestClientConfigValidation.test_non_dict_config_fails)
+Passing non-dictionary payload fails. ... ok
+test_single_string_args_fails (test_example.TestClientConfigValidation.test_single_string_args_fails)
+A single string where an argument array is required fails with TypeError. ... ok
+test_valid_configuration_produces_redacted_summary (test_example.TestClientConfigValidation.test_valid_configuration_produces_redacted_summary)
+A valid record produces a redacted summary without launching the process. ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+
+--- Verifying Deliberate Failure Detection (Negative Assertion) ---
+Deliberate wrong assertion exited non-zero as expected (exit code 1).
+
+=== All checks for R49-T046 passed successfully! ===

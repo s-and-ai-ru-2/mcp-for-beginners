@@ -14,6 +14,13 @@ Here you will learn how to use tools that uses MCP. Your experience using these 
 
 
 
+## 🧪 Applied Labs
+
+### [Applied Lab R49-T046: Client-Configuration Validation & Secret Redaction](./applied-labs/r49-t046/README.md)
+- **Student:** Amrit Sagar (2601010026)
+- **Scope:** Validates local MCP server launch configurations (`command`, array `args`, dictionary `env`). Enforces array type on `args`, masks environment variable secrets with `[REDACTED]`, and returns an execution-safe dry-run summary.
+- **Verification:** Run `python3 -m unittest discover -s 12-tooling/applied-labs/r49-t046 -p "test_*.py"`
+
 ## 🌟 Community and Support
 
 ### Get Help
