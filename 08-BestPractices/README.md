@@ -2403,6 +2403,13 @@ Implement the tool schemas, error handling, and a workflow pattern that best sui
 5. Consider taking advanced courses on specific MCP topics, such as multi-modal integration or enterprise application integration.
 6. Experiment with building your own MCP tools and workflows using the principles learned through the [Hands on Lab](../10-StreamliningAIWorkflowsBuildingAnMCPServerWithAIToolkit/README.md)  
 
+## 🧪 Applied Labs
+
+### [Applied Lab R49-T049: Typed Tool Dispatch — Boundary-Case Lesson Extension](./applied-labs/r49-t049/README.md)
+- **Student:** Amrit Sagar (2601010026)
+- **Scope:** Demonstrates typed tool dispatch for `add(a, b)` and `multiply(a, b)`, strict allowlisting, explicit boundary decisions (zero values, negative numbers, boolean rejection, non-finite float rejection), and execution isolation.
+- **Verification:** Run `python3 -m unittest discover -s 08-BestPractices/applied-labs/r49-t049 -p "test_*.py"`
+
 ## What's Next
 
 Next: [Case Studies](../09-CaseStudy/README.md)
