@@ -1,0 +1,27 @@
+=== R49-T048 Automated Verification Check ===
+Date: Sat Nov 28 13:04:31 IST 2026
+Tool Versions:
+Python 3.15.2
+git version 2.55.0
+
+--- Running Unit Test Suite ---
+test_evaluation_experiment_execution (test_example.TestTraceAggregator.test_evaluation_experiment_execution)
+Evaluation experiment runs across 3 configurations and reports metrics. ... ok
+test_missing_end_event_is_incomplete_not_zero (test_example.TestTraceAggregator.test_missing_end_event_is_incomplete_not_zero)
+Missing end events are marked incomplete rather than assigned duration zero. ... ok
+test_prompt_privacy_no_leakage (test_example.TestTraceAggregator.test_prompt_privacy_no_leakage)
+Prompt and user queries must not be included in the aggregated trace report. ... ok
+test_request_a_metrics (test_example.TestTraceAggregator.test_request_a_metrics)
+Request A has two tool calls and duration 12ms. ... ok
+test_request_b_fails (test_example.TestTraceAggregator.test_request_b_fails)
+Request B fails with status == 'failed'. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+
+--- Verifying Deliberate Failure Detection (Negative Assertion) ---
+Deliberate wrong assertion exited non-zero as expected (exit code 1).
+
+=== All checks for R49-T048 passed successfully! ===

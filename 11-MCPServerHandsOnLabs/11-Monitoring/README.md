@@ -1548,6 +1548,13 @@ After completing this lab, you should have:
 ✅ **Operational Dashboards**: Real-time monitoring and business insights  
 ✅ **Troubleshooting Workflows**: Automated diagnostics and operational runbooks  
 
+## 🧪 Applied Labs
+
+### [Applied Lab R49-T048: Trace Aggregation — Evaluation Experiment](./applied-labs/r49-t048/README.md)
+- **Student:** Amrit Sagar (2601010026)
+- **Scope:** Demonstrates request-level trace aggregation, duration calculation, incomplete trace handling (marked incomplete, never duration zero), prompt privacy enforcement, and a 3-tier scaling evaluation experiment.
+- **Verification:** Run `python3 -m unittest discover -s 11-MCPServerHandsOnLabs/11-Monitoring/applied-labs/r49-t048 -p "test_*.py"`
+
 ## 🚀 What's Next
 
 Continue with **[Lab 12: Best Practices and Optimization](../12-Best-Practices/README.md)** to:
