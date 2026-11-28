@@ -1,0 +1,25 @@
+=== R49-T050 Automated Verification Check ===
+Date: Sat Nov 28 13:08:35 IST 2026
+Tool Versions:
+Python 3.15.2
+git version 2.55.0
+
+--- Running Unit Test Suite ---
+test_applied_question_checks (test_example.TestStdioMessageFramer.test_applied_question_checks)
+Executable checks for Q1, Q2, and Q3 all succeed. ... ok
+test_blank_lines_ignored (test_example.TestStdioMessageFramer.test_blank_lines_ignored)
+Empty or blank lines between messages do not trigger parse errors. ... ok
+test_malformed_json_emits_error_and_writes_diagnostic_to_stderr (test_example.TestStdioMessageFramer.test_malformed_json_emits_error_and_writes_diagnostic_to_stderr)
+Malformed JSON yields structured parse failure on stdout and writes diagnostic to stderr. ... ok
+test_two_complete_lines_yield_two_messages (test_example.TestStdioMessageFramer.test_two_complete_lines_yield_two_messages)
+Two complete lines yield two messages and preserve request IDs. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+--- Verifying Deliberate Failure Detection (Negative Assertion) ---
+Deliberate wrong assertion exited non-zero as expected (exit code 1).
+
+=== All checks for R49-T050 passed successfully! ===

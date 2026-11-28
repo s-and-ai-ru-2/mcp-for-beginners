@@ -541,6 +541,13 @@ The key takeaways from this chapter are the following:
 - Stdio transport allows seamless communication between MCP servers and clients using standard input and output streams.
 - You can use both Inspector and Visual Studio Code to consume stdio servers directly, making debugging and integration straightforward.
 
+## 🧪 Applied Labs
+
+### [Applied Lab R49-T050: Newline-Delimited Message Framing — Scenario Assessment](./applied-labs/r49-t050/README.md)
+- **Student:** Amrit Sagar (2601010026)
+- **Scope:** Demonstrates newline-delimited JSON framing, request ID preservation, stdout/stderr stream separation, and structured scenario assessment (output prediction, failure diagnosis, boundary policy).
+- **Verification:** Run `python3 -m unittest discover -s 03-GettingStarted/05-stdio-server/applied-labs/r49-t050 -p "test_*.py"`
+
 ## Samples 
 
 - [Java Calculator](../samples/java/calculator/README.md)
