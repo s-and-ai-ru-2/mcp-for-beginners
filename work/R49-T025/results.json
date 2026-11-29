@@ -1,0 +1,11 @@
+{
+  "task_id": "R49-T025",
+  "issue": 30,
+  "branch": "student/2601010277/R49-T025",
+  "command": "python3 -m unittest discover -s 11-MCPServerHandsOnLabs/06-Tools/applied-labs/r49-t025 -p \"test_*.py\"",
+  "returncode": 0,
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "output": "test_ambiguous_intent_logs_priority_rule (test_example.TestOfflineServiceAdapterRouting.test_ambiguous_intent_logs_priority_rule) ... ok\ntest_calculate_routes_to_calculator_via_adapter (test_example.TestOfflineServiceAdapterRouting.test_calculate_routes_to_calculator_via_adapter) ... ok\ntest_custom_callable_adapter_injection (test_example.TestOfflineServiceAdapterRouting.test_custom_callable_adapter_injection) ... ok\ntest_help_routes_to_support_via_adapter (test_example.TestOfflineServiceAdapterRouting.test_help_routes_to_support_via_adapter) ... ok\ntest_invalid_request_type_fails_before_adapter_call (test_example.TestOfflineServiceAdapterRouting.test_invalid_request_type_fails_before_adapter_call) ... ok\ntest_unknown_routes_to_fallback_via_adapter (test_example.TestOfflineServiceAdapterRouting.test_unknown_routes_to_fallback_via_adapter) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK",
+  "status": "PASS"
+}
