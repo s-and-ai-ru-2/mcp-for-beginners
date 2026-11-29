@@ -1,0 +1,11 @@
+{
+  "task_id": "R49-T021",
+  "issue": 26,
+  "branch": "student/2601010277/R49-T021",
+  "command": "python3 -m unittest discover -s 11-MCPServerHandsOnLabs/06-Tools/applied-labs/r49-t021 -p \"test_*.py\"",
+  "returncode": 0,
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "output": "test_ambiguous_intent_follows_documented_priority_and_logs_rule (test_example.TestAgentComponentRouting.test_ambiguous_intent_follows_documented_priority_and_logs_rule) ... ok\ntest_calculate_routes_to_calculator (test_example.TestAgentComponentRouting.test_calculate_routes_to_calculator) ... ok\ntest_empty_string_routes_to_fallback (test_example.TestAgentComponentRouting.test_empty_string_routes_to_fallback) ... ok\ntest_help_routes_to_support (test_example.TestAgentComponentRouting.test_help_routes_to_support) ... ok\ntest_non_string_input_raises_type_error (test_example.TestAgentComponentRouting.test_non_string_input_raises_type_error) ... ok\ntest_unknown_routes_to_fallback (test_example.TestAgentComponentRouting.test_unknown_routes_to_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK",
+  "status": "PASS"
+}

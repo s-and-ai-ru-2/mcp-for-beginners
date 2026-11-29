@@ -1325,3 +1325,19 @@ Continue with **[Lab 07: Semantic Search Integration](../07-Semantic-Search/READ
 
 **Previous**: [Lab 05: MCP Server Implementation](../05-MCP-Server/README.md)  
 **Next**: [Lab 07: Semantic Search Integration](../07-Semantic-Search/README.md)
+
+---
+
+## Applied Lab Extension (R49-T021): Local Agent-Component Routing
+
+For a self-contained offline example of explicit intent rules (`help -> support`,
+`calculate -> calculator`, `unknown -> fallback`), priority tie-breaking, and auditable decision
+records, see [`applied-labs/r49-t021/README.md`](applied-labs/r49-t021/README.md).
+
+- **Simulation scope:** Local Python 3 standard-library fixture only (no cloud model, live MCP
+  transport, or external hardware).
+- **Run checks:**
+  ```bash
+  python3 -m unittest discover -s 11-MCPServerHandsOnLabs/06-Tools/applied-labs/r49-t021 -p "test_*.py"
+  ```
+- **Expected output:** `Ran 6 tests ... OK` (exit code 0).
