@@ -179,3 +179,18 @@ These examples collectively demonstrate that MCP is not merely a theoretical fra
 
 - Previous: [Module 8: Best Practices](../08-BestPractices/README.md)
 - Next: [Module 10: Streamlining AI Workflows: Building an MCP Server with Microsoft Foundry Toolkit](../10-StreamliningAIWorkflowsBuildingAnMCPServerWithAIToolkit/README.md)
+
+---
+
+## Applied Lab Extension (R49-T024): Typed Tool Dispatch State Trace & Invariants
+
+For a local contract fixture that records intermediate pipeline state and verifies the invariant
+linking trace steps to final tool outputs, see
+[`applied-labs/r49-t024/README.md`](applied-labs/r49-t024/README.md).
+
+- **Simulation scope:** Local Python 3 standard-library contract fixture (not a full MCP transport).
+- **Run checks:**
+  ```bash
+  python3 -m unittest discover -s 09-CaseStudy/applied-labs/r49-t024 -p "test_*.py"
+  ```
+- **Expected output:** `Ran 4 tests ... OK` (exit code 0).
