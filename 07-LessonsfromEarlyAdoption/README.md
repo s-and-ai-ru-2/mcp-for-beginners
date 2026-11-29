@@ -596,3 +596,18 @@ The Model Context Protocol (MCP) is rapidly shaping the future of standardized, 
 Explore more: [Microsoft MCP Servers](./microsoft-mcp-servers.md)
 
 Continue to: [Module 8: Best Practices](../08-BestPractices/README.md)
+
+---
+
+## Applied Lab Extension (R49-T023): Comparing Typed Tool Dispatch Approaches
+
+For a local contract fixture comparing a direct allowlist dispatcher against an explicit
+expected-result table on identical JSON inputs, see
+[`applied-labs/r49-t023/README.md`](applied-labs/r49-t023/README.md).
+
+- **Simulation scope:** Local Python 3 standard-library contract fixture (not a full MCP transport).
+- **Run checks:**
+  ```bash
+  python3 -m unittest discover -s 07-LessonsfromEarlyAdoption/applied-labs/r49-t023 -p "test_*.py"
+  ```
+- **Expected output:** `Ran 2 tests ... OK` (exit code 0).
