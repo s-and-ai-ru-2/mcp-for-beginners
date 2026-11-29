@@ -1325,3 +1325,19 @@ Continue with **[Lab 07: Semantic Search Integration](../07-Semantic-Search/READ
 
 **Previous**: [Lab 05: MCP Server Implementation](../05-MCP-Server/README.md)  
 **Next**: [Lab 07: Semantic Search Integration](../07-Semantic-Search/README.md)
+
+---
+
+## Applied Lab Extension (R49-T025): Offline Service Adapter for Routing
+
+For a deterministic offline adapter demonstrating dependency injection behind a callable service
+interface (`help -> support`, `calculate -> calculator`, `unknown -> fallback`), see
+[`applied-labs/r49-t025/README.md`](applied-labs/r49-t025/README.md).
+
+- **Simulation scope:** Deterministic local mock adapter only; does not establish network
+  reliability, authentication, or real remote service latency.
+- **Run checks:**
+  ```bash
+  python3 -m unittest discover -s 11-MCPServerHandsOnLabs/06-Tools/applied-labs/r49-t025 -p "test_*.py"
+  ```
+- **Expected output:** `Ran 6 tests ... OK` (exit code 0).
