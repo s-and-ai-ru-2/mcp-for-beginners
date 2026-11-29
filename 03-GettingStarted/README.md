@@ -115,3 +115,18 @@ We have a set of samples that complements the exercises you will see in all chap
 Start with the first lesson: [Creating your first MCP Server](01-first-server/README.md)
 
 Once you've completed this module, continue to: [Module 4: Practical Implementation](../04-PracticalImplementation/README.md)
+
+---
+
+## Applied Lab Extension (R49-T022): Typed Tool Dispatch Boundary Cases
+
+For a local contract fixture demonstrating allowlisted JSON dispatch (`add(2,3) -> 5`,
+`multiply(2,3) -> 6`) and structured boundary/error handling, see
+[`applied-labs/r49-t022/README.md`](applied-labs/r49-t022/README.md).
+
+- **Simulation scope:** Local Python 3 standard-library contract fixture (not a full MCP transport).
+- **Run checks:**
+  ```bash
+  python3 -m unittest discover -s 03-GettingStarted/applied-labs/r49-t022 -p "test_*.py"
+  ```
+- **Expected output:** `Ran 6 tests ... OK` (exit code 0).
