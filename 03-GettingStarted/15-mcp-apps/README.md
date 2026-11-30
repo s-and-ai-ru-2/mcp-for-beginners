@@ -269,6 +269,29 @@ and here's where we try it with input like "warranty"
 
 To run this code, head over to [Code section](./code/README.md)
 
+## Applied lab — Compare typed tool dispatch with an expected-results table
+
+An MCP app passes arguments to a specific tool. This offline example demonstrates how an explicit allowlist and argument validation decide which function runs. It accepts local JSON strings and leaves transport, UI rendering, and server integration outside the fixture.
+
+See the [lab guide](applied-labs/r49-t042/README.md) for the fixture and checks.
+
+Run from the repository root with Python 3. The example uses the standard library.
+
+```bash
+python3 03-GettingStarted/15-mcp-apps/applied-labs/r49-t042/example.py
+```
+
+Expected output
+
+```json
+[
+  {"result": 5},
+  {"result": 6},
+  {"error": {"code": "unknown_tool"}},
+  {"error": {"code": "invalid_arguments"}}
+]
+```
+
 ## Testing in Visual Studio Code
 
 Visual Studio Code has great support for MCP Apps and is probably one of the easiest ways of testing your MCP Apps. To use Visual Studio Code, add a server entry to *mcp.json* like so:
