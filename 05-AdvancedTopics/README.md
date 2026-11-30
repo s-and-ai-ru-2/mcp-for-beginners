@@ -89,6 +89,53 @@ Design an enterprise-grade MCP implementation for a specific use case:
 
 ---
 
+## Applied Lab — Typed Tool Dispatch Runnable Concept Example
+
+Robust architectures require predictable request validation and fault containment. This applied lab demonstrates a minimal complete implementation of typed tool dispatching with allowlist enforcement and structured error envelopes, connecting runtime mechanisms to advanced protocol concepts.
+
+See the [Runnable Concept Applied Lab Guide](applied-labs/r49-t040/README.md) for full implementation details, architectural mappings, and automated test fixtures.
+
+Run the example from the repository root:
+
+```bash
+python3 05-AdvancedTopics/applied-labs/r49-t040/example.py
+```
+
+Expected output:
+
+```json
+[
+  {
+    "result": 5,
+    "tool": "add",
+    "error": null
+  },
+  {
+    "result": 6,
+    "tool": "multiply",
+    "error": null
+  },
+  {
+    "result": null,
+    "tool": "unknown_tool",
+    "error": {
+      "code": "UNKNOWN_TOOL",
+      "message": "Tool 'unknown_tool' is not in allowlist",
+      "tool": "unknown_tool"
+    }
+  },
+  {
+    "result": null,
+    "tool": "add",
+    "error": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Argument 'a' must be numeric (int or float)",
+      "tool": "add"
+    }
+  }
+]
+```
+
 ## What's next
 
 Explore the lessons in this module starting with: [5.1 MCP Integration](./mcp-integration/README.md)
