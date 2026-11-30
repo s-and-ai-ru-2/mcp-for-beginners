@@ -2403,6 +2403,53 @@ Implement the tool schemas, error handling, and a workflow pattern that best sui
 5. Consider taking advanced courses on specific MCP topics, such as multi-modal integration or enterprise application integration.
 6. Experiment with building your own MCP tools and workflows using the principles learned through the [Hands on Lab](../10-StreamliningAIWorkflowsBuildingAnMCPServerWithAIToolkit/README.md)  
 
+## Applied Lab — Typed Tool Dispatch Scenario Assessment
+
+Implementing typed dispatch with explicit allowlists and structured error envelopes guarantees secure tool invocation boundaries. Calls to unknown tools or invalid argument types produce structured errors immediately, preventing accidental execution of secondary tools.
+
+See the [Typed Tool Dispatch Applied Lab Guide](applied-labs/r49-t037/README.md) for complete implementation details and scenario assessment checks.
+
+Run the example from the repository root:
+
+```bash
+python3 08-BestPractices/applied-labs/r49-t037/example.py
+```
+
+Expected output:
+
+```json
+[
+  {
+    "result": 5,
+    "tool": "add",
+    "error": null
+  },
+  {
+    "result": 6,
+    "tool": "multiply",
+    "error": null
+  },
+  {
+    "result": null,
+    "tool": "unknown_tool",
+    "error": {
+      "code": "UNKNOWN_TOOL",
+      "message": "Tool 'unknown_tool' is not in allowlist",
+      "tool": "unknown_tool"
+    }
+  },
+  {
+    "result": null,
+    "tool": "add",
+    "error": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Argument 'a' must be numeric (int or float)",
+      "tool": "add"
+    }
+  }
+]
+```
+
 ## What's Next
 
 Next: [Case Studies](../09-CaseStudy/README.md)
