@@ -164,6 +164,42 @@ Modern MCP implementations face several authentication and authorization challen
   - Monitor permission usage patterns for anomalies
   - Promptly remediate excessive or unused privileges
 
+## Applied lab — Work through a local request authentication example
+
+This worked example applies the lesson’s authentication boundary to three local requests. The verifier is an injected dictionary lookup for fake tokens. It demonstrates the result of each request and safe audit messages without contacting a server or verifying real credentials.
+
+See the [lab guide](applied-labs/r49-t045/README.md) for the fixture and checks.
+
+Run from the repository root with Python 3. The example uses the standard library.
+
+```bash
+python3 02-Security/applied-labs/r49-t045/example.py
+```
+
+Expected output
+
+```json
+{
+  "responses": [
+    {
+      "status": "unauthenticated"
+    },
+    {
+      "status": "invalid"
+    },
+    {
+      "status": "authenticated",
+      "subject": "fixture-learner"
+    }
+  ],
+  "audit": [
+    "missing_credential",
+    "credential_rejected",
+    "identity_verified"
+  ]
+}
+```
+
 ## AI-Specific Security Threats
 
 ### Prompt Injection & Tool Manipulation Attacks
