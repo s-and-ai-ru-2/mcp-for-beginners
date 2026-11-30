@@ -96,6 +96,28 @@ The MCP specification has evolved significantly in its approach to authenticatio
   apply the current issuer-validation and credential-binding requirements.
 - **Transport Layer Security**: Enhanced support for secure transport mechanisms with proper authentication patterns for both local (STDIO) and remote (Streamable HTTP) connections
 
+## Applied lab — Trace a local bearer-token decision
+
+This offline exercise shows how an authentication boundary distinguishes a missing header, a rejected credential, and a verified identity. An injected local lookup supplies the decision. The example has no network verifier, token signature validation, or authorization policy.
+
+See the [lab guide](applied-labs/r49-t043/README.md) for the fixture and checks.
+
+Run from the repository root with Python 3. The example uses the standard library.
+
+```bash
+python3 02-Security/applied-labs/r49-t043/example.py
+```
+
+Expected output
+
+```json
+[
+  {"status": "unauthenticated", "trace": ["header_missing", "verification_skipped", "unauthenticated"]},
+  {"status": "invalid", "trace": ["bearer_parsed", "verifier_rejected", "invalid"]},
+  {"status": "authenticated", "subject": "demo-learner", "trace": ["bearer_parsed", "verifier_accepted", "authenticated"]}
+]
+```
+
 ## Authentication & Authorization Security
 
 ### Current Security Challenges
