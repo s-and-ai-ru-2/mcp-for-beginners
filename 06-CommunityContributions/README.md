@@ -820,6 +820,29 @@ async def delete_tool(tool_name: str):
     return {"message": f"Tool '{tool_name}' deleted"}
 ```
 
+## Applied lab — Test a tool contribution with an offline adapter
+
+A tool contribution is easier to review when its input rules can run offline. This fixture keeps the transport-facing dependency behind a callable and uses a local arithmetic adapter. It exercises validation and dispatch without establishing how a real service handles transport, authentication, latency, or retries.
+
+See the [lab guide](applied-labs/r49-t044/README.md) for the fixture and checks.
+
+Run from the repository root with Python 3. The example uses the standard library.
+
+```bash
+python3 06-CommunityContributions/applied-labs/r49-t044/example.py
+```
+
+Expected output
+
+```json
+[
+  {"result": 5},
+  {"result": 6},
+  {"error": {"code": "unknown_tool"}},
+  {"error": {"code": "invalid_arguments"}}
+]
+```
+
 ## Key Takeaways
 
 - The MCP community is diverse and welcomes various types of contributions
