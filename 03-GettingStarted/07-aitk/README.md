@@ -175,6 +175,33 @@ You will run the calculator MCP server on your local dev machine via the **Agent
 1. Submit additional prompts to further test the agent. You can modify the existing prompt in the **User prompt** field by clicking into the field and replacing the existing prompt.
 1. Once you're done testing the agent, you can stop the server via the **terminal** by entering **CTRL/CMD+C** to quit.
 
+## Applied lab — Validate a client launch configuration
+
+The toolkit’s server setup separates the command to launch, its argument array, and its environment settings. This local example checks those inputs and produces a report with environment values redacted. It uses fake configuration data and never launches a process or contacts a server.
+
+See the [lab guide](applied-labs/r49-t041/README.md) for the fixture and checks.
+
+Run from the repository root with Python 3. The example uses the standard library.
+
+```bash
+python3 03-GettingStarted/07-aitk/applied-labs/r49-t041/example.py
+```
+
+Expected output
+
+```json
+{
+  "command": "python",
+  "args": [
+    "-m",
+    "demo_server"
+  ],
+  "env": {
+    "DEMO_TOKEN": "[redacted]"
+  }
+}
+```
+
 ## Assignment
 
 Try adding an additional tool entry to your **server.py** file (ex: return the square root of a number). Submit additional prompts that would require the agent to leverage your new tool (or existing tools). Be sure to restart the server to load newly added tools.
