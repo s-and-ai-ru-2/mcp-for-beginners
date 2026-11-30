@@ -148,6 +148,53 @@ Each lab includes:
 - **GitHub Repo and Implementation Sample**: [Deployment Sample and Resources](https://github.com/microsoft/MCP-Server-and-PostgreSQL-Sample-Retail/)
 - **MCP Community**: [Join broader MCP discussions](https://github.com/orgs/modelcontextprotocol/discussions)
 
+## Applied Lab — Typed Tool Dispatch Failure and Recovery
+
+Robust tool servers require predictable input validation and prompt error isolation. When malformed inputs or missing arguments are encountered, structured error envelopes are returned immediately without secondary tool execution, allowing subsequent valid calls to succeed normally.
+
+See the [Failure and Recovery Applied Lab Guide](applied-labs/r49-t038/README.md) for full implementation details, error handling patterns, and test suites.
+
+Run the example from the repository root:
+
+```bash
+python3 11-MCPServerHandsOnLabs/applied-labs/r49-t038/example.py
+```
+
+Expected output:
+
+```json
+[
+  {
+    "result": 5,
+    "tool": "add",
+    "error": null
+  },
+  {
+    "result": 6,
+    "tool": "multiply",
+    "error": null
+  },
+  {
+    "result": null,
+    "tool": "unknown_tool",
+    "error": {
+      "code": "UNKNOWN_TOOL",
+      "message": "Tool 'unknown_tool' is not in allowlist",
+      "tool": "unknown_tool"
+    }
+  },
+  {
+    "result": null,
+    "tool": "add",
+    "error": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Argument 'a' must be numeric (int or float)",
+      "tool": "add"
+    }
+  }
+]
+```
+
 ## 🚀 Ready to Start?
 
 Begin your journey with **[Lab 00: Introduction to MCP Database Integration](./00-Introduction/README.md)**
