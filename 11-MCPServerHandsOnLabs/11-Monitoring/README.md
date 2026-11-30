@@ -1548,6 +1548,43 @@ After completing this lab, you should have:
 ✅ **Operational Dashboards**: Real-time monitoring and business insights  
 ✅ **Troubleshooting Workflows**: Automated diagnostics and operational runbooks  
 
+## Applied Lab — Trace Aggregation Refactoring
+
+Aggregating local trace records provides privacy-safe observability by summarizing durations, tool-call counts, and completion statuses without exposing prompt contents. Incomplete traces with missing end events are marked incomplete rather than assigned duration zero.
+
+See the [Trace Aggregation Applied Lab Guide](applied-labs/r49-t036/README.md) for full implementation details, architectural refactoring, and test fixtures.
+
+Run the example from the repository root:
+
+```bash
+python3 11-MCPServerHandsOnLabs/11-Monitoring/applied-labs/r49-t036/example.py
+```
+
+Expected output:
+
+```json
+{
+  "req-A": {
+    "duration_ms": 12,
+    "tool_call_count": 2,
+    "status": "success",
+    "incomplete": false
+  },
+  "req-B": {
+    "duration_ms": 10,
+    "tool_call_count": 1,
+    "status": "error",
+    "incomplete": false
+  },
+  "req-C": {
+    "duration_ms": null,
+    "tool_call_count": 1,
+    "status": "incomplete",
+    "incomplete": true
+  }
+}
+```
+
 ## 🚀 What's Next
 
 Continue with **[Lab 12: Best Practices and Optimization](../12-Best-Practices/README.md)** to:
