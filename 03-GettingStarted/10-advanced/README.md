@@ -580,6 +580,53 @@ Extend the code you've been given with a number of tools, resources and prompt a
 
 In this chapter, we saw how low-level server approach worked and how that can help us create a nice architecture we can keep building on. We also discussed validation and you were shown how to work with validation libraries to create schemas for input validation.
 
+## Applied Lab — Typed Tool Dispatch Evaluation Experiment
+
+In low-level MCP servers, requests must undergo schema verification and allowlist checks before reaching execution handlers. This local applied lab evaluates typed tool dispatch across multiple batch configurations, measuring input validation and error containment without external dependencies.
+
+See the [Evaluation Experiment Applied Lab Guide](applied-labs/r49-t039/README.md) for full implementation details, metrics analysis, and automated test fixtures.
+
+Run the example from the repository root:
+
+```bash
+python3 03-GettingStarted/10-advanced/applied-labs/r49-t039/example.py
+```
+
+Expected output:
+
+```json
+[
+  {
+    "result": 5,
+    "tool": "add",
+    "error": null
+  },
+  {
+    "result": 6,
+    "tool": "multiply",
+    "error": null
+  },
+  {
+    "result": null,
+    "tool": "unknown_tool",
+    "error": {
+      "code": "UNKNOWN_TOOL",
+      "message": "Tool 'unknown_tool' is not in allowlist",
+      "tool": "unknown_tool"
+    }
+  },
+  {
+    "result": null,
+    "tool": "add",
+    "error": {
+      "code": "INVALID_ARGUMENT",
+      "message": "Argument 'a' must be numeric (int or float)",
+      "tool": "add"
+    }
+  }
+]
+```
+
 ## What's Next
 
 - Next: [Simple Authentication](../11-simple-auth/README.md)
