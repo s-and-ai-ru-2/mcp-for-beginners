@@ -101,6 +101,101 @@ Here's how you can go about it:
 
 There you have it, deploy it locally, deploy it to Azure through these steps.
 
+## Applied Lab — Typed Tool Dispatch (Evaluation Experiment)
+
+This local contract fixture illustrates how a deployed MCP endpoint enforces **tool name** allowlisting, **argument schema** validation, **dispatch**, and **structured error envelopes**, and compares three controlled configurations on a deterministic 6-call batch.
+
+- **Simulation & scope label:** Local Python 3 standard-library fixture (`CORE_FIXTURE_CALLS` and `EXPERIMENT_CASES`) only — no MCP `stdio`/HTTP transport, no Docker, no `uv`/FastAPI server, no Azure deployment, and no claims about real-world model accuracy.
+- **Controlled comparison:** Compares `strict_allowlist_and_schema` (`1.0` contract pass rate, `0` unwanted executions), `permissive_coercion_with_allowlist` (`0.5` pass rate, `3` unwanted executions), and `add_only_minimal_allowlist` (`0.8333` pass rate, `1` false rejection of `multiply`).
+- **Lab guide & checks:** See [Applied Lab R49-T029](./applied-labs/r49-t029/README.md) (`03-GettingStarted/09-deployment/applied-labs/r49-t029/example.py` and `test_example.py`).
+
+Run from the repository root with Python 3 (standard library only):
+
+```bash
+python3 03-GettingStarted/09-deployment/applied-labs/r49-t029/example.py
+```
+
+Expected output:
+
+```json
+{
+  "mode": "local_contract_fixture",
+  "contract_executed_tools": [
+    "add",
+    "multiply"
+  ],
+  "contract_results": [
+    {
+      "ok": true,
+      "tool": "add",
+      "result": 5
+    },
+    {
+      "ok": true,
+      "tool": "multiply",
+      "result": 6
+    },
+    {
+      "ok": false,
+      "tool": "delete_table",
+      "error": {
+        "code": "unknown_tool",
+        "message": "Tool 'delete_table' is not in the allowlist."
+      }
+    },
+    {
+      "ok": false,
+      "tool": "add",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "Argument 'a' must be a finite number (int or float, not bool or str)."
+      }
+    }
+  ],
+  "experiment": [
+    {
+      "config": "strict_allowlist_and_schema",
+      "total_calls": 6,
+      "correct_decisions": 6,
+      "contract_pass_rate": 1.0,
+      "executed_count": 2,
+      "rejected_count": 4,
+      "unwanted_executions": 0,
+      "false_rejections": 0,
+      "trade_off": "Meets every allowlist and numeric-schema requirement with zero unwanted executions."
+    },
+    {
+      "config": "permissive_coercion_with_allowlist",
+      "total_calls": 6,
+      "correct_decisions": 3,
+      "contract_pass_rate": 0.5,
+      "executed_count": 5,
+      "rejected_count": 1,
+      "unwanted_executions": 3,
+      "false_rejections": 0,
+      "trade_off": "Accepts string/bool inputs and extra keys, causing 3 unwanted executions on invalid schemas."
+    },
+    {
+      "config": "add_only_minimal_allowlist",
+      "total_calls": 6,
+      "correct_decisions": 5,
+      "contract_pass_rate": 0.8333,
+      "executed_count": 1,
+      "rejected_count": 5,
+      "unwanted_executions": 0,
+      "false_rejections": 1,
+      "trade_off": "Reduces exposed tools to 1, preventing unwanted executions at the cost of rejecting valid multiply calls."
+    }
+  ]
+}
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s 03-GettingStarted/09-deployment/applied-labs/r49-t029 -p "test_*.py"
+```
+
 ## Additional Resources
 
 - [Azure Functions + MCP](https://learn.microsoft.com/en-us/samples/azure-samples/remote-mcp-functions-dotnet/remote-mcp-functions-dotnet/)
