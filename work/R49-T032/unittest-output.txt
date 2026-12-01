@@ -1,0 +1,8 @@
+test_both_approaches_agree_with_expected_table (test_example.TestCapabilityComparison) ... ok
+test_rejected_resource_call_never_reaches_dispatch_log (test_example.TestCapabilityComparison) ... ok
+test_stateless_independent_calculation_matches_contract (test_example.TestCapabilityComparison) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

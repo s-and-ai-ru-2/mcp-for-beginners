@@ -1,0 +1,40 @@
+[
+  {
+    "case": "negotiated_tools_allowed",
+    "direct_allowed": true,
+    "stateless_allowed": true,
+    "expected_allowed": true,
+    "negotiated": [
+      "tools"
+    ],
+    "all_agree": true
+  },
+  {
+    "case": "unnegotiated_resources_rejected",
+    "direct_allowed": false,
+    "stateless_allowed": false,
+    "expected_allowed": false,
+    "negotiated": [
+      "tools"
+    ],
+    "all_agree": true
+  },
+  {
+    "case": "unnegotiated_prompts_rejected",
+    "direct_allowed": false,
+    "stateless_allowed": false,
+    "expected_allowed": false,
+    "negotiated": [
+      "tools"
+    ],
+    "all_agree": true
+  },
+  {
+    "case": "disjoint_sets_rejected",
+    "direct_allowed": false,
+    "stateless_allowed": false,
+    "expected_allowed": false,
+    "negotiated": [],
+    "all_agree": true
+  }
+]

@@ -653,4 +653,17 @@ Continue with **[Lab 02: Security and Multi-Tenancy](../02-Security/README.md)**
 
 ---
 
+## Applied Lab Extension (Simulated / Offline): Capability Negotiation Comparison
+
+- **Lab files:** [applied-labs/r49-t032/README.md](applied-labs/r49-t032/README.md), [example.py](applied-labs/r49-t032/example.py), [test_example.py](applied-labs/r49-t032/test_example.py)
+- **Simulation notice:** Compares two offline Python standard-library implementations (`ProtocolCapabilityGate` vs. stateless `independent_negotiate_and_check` + `EXPECTED_RESULT_TABLE`); no live FastMCP transport or PostgreSQL database is used.
+- **Fixture:** Client `{"tools", "resources"}`, Server `{"tools", "prompts"}` → negotiated `{"tools"}`; calling `"tools"` is allowed while `"resources"` is rejected before dispatch. Both approaches agree on all 4 test cases (`all_agree: true`).
+- **Invocation:**
+  ```bash
+  python3 11-MCPServerHandsOnLabs/01-Architecture/applied-labs/r49-t032/example.py
+  python3 -m unittest discover -s 11-MCPServerHandsOnLabs/01-Architecture/applied-labs/r49-t032 -p "test_*.py"
+  ```
+
+---
+
 **Next**: Ready to explore security patterns? Continue with [Lab 02: Security and Multi-Tenancy](../02-Security/README.md)
