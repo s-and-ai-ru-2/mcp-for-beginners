@@ -1,0 +1,30 @@
+{
+  "add": {
+    "ok": true,
+    "tool": "add",
+    "result": 5
+  },
+  "multiply": {
+    "ok": true,
+    "tool": "multiply",
+    "result": 6
+  },
+  "unknown_tool": {
+    "ok": false,
+    "error": {
+      "code": "UNKNOWN_TOOL",
+      "message": "Tool 'divide' is not in allowlist ['add', 'multiply']."
+    }
+  },
+  "string_a": {
+    "ok": false,
+    "error": {
+      "code": "INVALID_ARGUMENTS",
+      "message": "Arguments 'a' and 'b' must both be numbers (not strings or booleans)."
+    }
+  },
+  "executed_calls": [
+    "add",
+    "multiply"
+  ]
+}

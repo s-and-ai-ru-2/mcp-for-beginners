@@ -1036,4 +1036,17 @@ Continue with **[Lab 06: Tool Development](../06-Tools/README.md)** to:
 
 ---
 
+## Applied Lab Extension (Simulated / Offline): Typed Tool Dispatch
+
+- **Lab files:** [applied-labs/r49-t035/README.md](applied-labs/r49-t035/README.md), [example.py](applied-labs/r49-t035/example.py), [test_example.py](applied-labs/r49-t035/test_example.py)
+- **Simulation notice:** Local Python standard-library contract fixture (`ToolDispatcher`) simulating allowlist + numeric validation without FastMCP transport or PostgreSQL.
+- **Fixture:** `add(2, 3) → 5`; `multiply(2, 3) → 6`; unknown tool (`divide`) and string `a` (`"2"`) return structured errors (`UNKNOWN_TOOL`, `INVALID_ARGUMENTS`) without executing any handler.
+- **Invocation:**
+  ```bash
+  python3 11-MCPServerHandsOnLabs/05-MCP-Server/applied-labs/r49-t035/example.py
+  python3 -m unittest discover -s 11-MCPServerHandsOnLabs/05-MCP-Server/applied-labs/r49-t035 -p "test_*.py"
+  ```
+
+---
+
 **Next**: Ready to expand your tools? Continue with [Lab 06: Tool Development](../06-Tools/README.md)
