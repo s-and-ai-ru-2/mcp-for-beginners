@@ -1011,6 +1011,75 @@ export function deactivate() {}
 }
 ```
 
+## Applied Lab — Typed Tool Dispatch (Failure and Recovery Example)
+
+This local contract fixture illustrates how tool names, numeric argument schemas, dispatch, and structured error envelopes behave when invalid or incomplete tool inputs are rejected and the next valid call recovers cleanly.
+
+- **Simulation & scope label:** Runs locally with Python 3 standard library only (`FIXTURE_CALLS`) — no VS Code host, no MCP `stdio`/HTTP transport, and no PostgreSQL, Docker, or Azure dependency.
+- **Failure & recovery flow:** Runs `add(2, 3) -> 5`, rejects an unknown tool (`delete_table`), string `a` (`"2"`), and missing `b` (`{"a": 2}`) with structured errors without executing any tool, and recovers cleanly on the following `multiply(2, 3) -> 6` call.
+- **Lab guide & checks:** See [Applied Lab R49-T028](./applied-labs/r49-t028/README.md) (`11-MCPServerHandsOnLabs/09-VS-Code/applied-labs/r49-t028/example.py` and `test_example.py`).
+
+Run from the repository root with Python 3 (standard library only):
+
+```bash
+python3 11-MCPServerHandsOnLabs/09-VS-Code/applied-labs/r49-t028/example.py
+```
+
+Expected output:
+
+```json
+{
+  "mode": "local_contract_fixture",
+  "executed_tools": [
+    "add",
+    "multiply"
+  ],
+  "recovered_after_failure": true,
+  "results": [
+    {
+      "ok": true,
+      "tool": "add",
+      "result": 5
+    },
+    {
+      "ok": false,
+      "tool": "delete_table",
+      "error": {
+        "code": "unknown_tool",
+        "message": "Tool 'delete_table' is not in the allowlist."
+      }
+    },
+    {
+      "ok": false,
+      "tool": "add",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "Argument 'a' must be a finite number (int or float, not bool or str)."
+      }
+    },
+    {
+      "ok": false,
+      "tool": "multiply",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "Missing required argument(s): b."
+      }
+    },
+    {
+      "ok": true,
+      "tool": "multiply",
+      "result": 6
+    }
+  ]
+}
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s 11-MCPServerHandsOnLabs/09-VS-Code/applied-labs/r49-t028 -p "test_*.py"
+```
+
 ## 🎯 Key Takeaways
 
 After completing this lab, you should have:
