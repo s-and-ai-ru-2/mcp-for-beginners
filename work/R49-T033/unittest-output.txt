@@ -1,0 +1,9 @@
+test_known_token_returns_subject_and_redacts_secret (test_example.TestAuthBoundaryInvariant) ... ok
+test_missing_token_short_circuits_before_verifier (test_example.TestAuthBoundaryInvariant) ... ok
+test_state_trace_invariant_links_steps_to_final_output (test_example.TestAuthBoundaryInvariant) ... ok
+test_unknown_token_returns_invalid_and_redacts_secret (test_example.TestAuthBoundaryInvariant) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

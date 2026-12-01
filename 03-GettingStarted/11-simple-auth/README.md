@@ -980,6 +980,17 @@ We’ve built a solid foundation with custom JWTs, but as we scale, we’re movi
 
 For that, we have a more [advanced chapter on Entra](../../05-AdvancedTopics/mcp-security-entra/README.md)
 
+## Applied Lab Extension (Simulated / Offline): Request Authentication Boundary
+
+- **Lab files:** [applied-labs/r49-t033/README.md](applied-labs/r49-t033/README.md), [example.py](applied-labs/r49-t033/example.py), [test_example.py](applied-labs/r49-t033/test_example.py)
+- **Simulation notice:** Uses an injected in-memory dictionary verifier (`FIXTURE_TOKENS`) and redacted state trace; no live HTTP server, JWT signature verification, or Entra/Keycloak IdP is contacted.
+- **Fixture:** Missing token → `unauthenticated`; unknown token → `invalid`; known token (`Bearer fixture-accepted-token`) → `authenticated` (`subject: "learner-2601010213"`), with raw token values omitted from all logs and traces.
+- **Invocation:**
+  ```bash
+  python3 03-GettingStarted/11-simple-auth/applied-labs/r49-t033/example.py
+  python3 -m unittest discover -s 03-GettingStarted/11-simple-auth/applied-labs/r49-t033 -p "test_*.py"
+  ```
+
 ## What's Next
 
 - Next: [Setting Up MCP Hosts](../12-mcp-hosts/README.md)

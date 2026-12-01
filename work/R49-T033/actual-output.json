@@ -1,0 +1,71 @@
+{
+  "missing": {
+    "status": "unauthenticated",
+    "subject": null,
+    "trace": [
+      {
+        "step": "extract_header",
+        "header_present": false,
+        "token_redacted": true
+      },
+      {
+        "step": "finalize",
+        "status": "unauthenticated",
+        "subject": null
+      }
+    ],
+    "audit_logs": [
+      "auth: unauthenticated (missing or empty bearer token)"
+    ]
+  },
+  "unknown": {
+    "status": "invalid",
+    "subject": null,
+    "trace": [
+      {
+        "step": "extract_header",
+        "header_present": true,
+        "token_redacted": true
+      },
+      {
+        "step": "verify_token",
+        "verifier_called": true,
+        "verifier_matched": false,
+        "subject": null
+      },
+      {
+        "step": "finalize",
+        "status": "invalid",
+        "subject": null
+      }
+    ],
+    "audit_logs": [
+      "auth: invalid (unknown bearer token)"
+    ]
+  },
+  "known": {
+    "status": "authenticated",
+    "subject": "learner-2601010213",
+    "trace": [
+      {
+        "step": "extract_header",
+        "header_present": true,
+        "token_redacted": true
+      },
+      {
+        "step": "verify_token",
+        "verifier_called": true,
+        "verifier_matched": true,
+        "subject": "learner-2601010213"
+      },
+      {
+        "step": "finalize",
+        "status": "authenticated",
+        "subject": "learner-2601010213"
+      }
+    ],
+    "audit_logs": [
+      "auth: authenticated subject=learner-2601010213"
+    ]
+  }
+}
