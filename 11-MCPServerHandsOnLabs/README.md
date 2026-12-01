@@ -148,6 +148,78 @@ Each lab includes:
 - **GitHub Repo and Implementation Sample**: [Deployment Sample and Resources](https://github.com/microsoft/MCP-Server-and-PostgreSQL-Sample-Retail/)
 - **MCP Community**: [Join broader MCP discussions](https://github.com/orgs/modelcontextprotocol/discussions)
 
+### Applied Lab — Typed Tool Dispatch (Refactor the Teaching Example)
+
+This local contract fixture illustrates how an MCP server resolves a **tool name** against an explicit allowlist, validates an **argument schema** (`a` and `b` as finite numbers), performs **dispatch**, and returns a structured **error envelope** without executing any tool on invalid input.
+
+- **Scope & simulation label:** Local Python 3 standard-library fixture (`FIXTURE_CALLS`) only — no MCP transport (`stdio`/HTTP), no PostgreSQL database, no Docker, and no Azure or AI model calls.
+- **Refactoring focus:** Implements a working baseline (`dispatch_baseline`), extracts validation and allowlisting into `ToolCallValidator`, and verifies before/after behavioral equivalence in `dispatch_refactored`.
+- **Lab guide & checks:** See [Applied Lab R49-T026](./applied-labs/r49-t026/README.md) (`11-MCPServerHandsOnLabs/applied-labs/r49-t026/example.py` and `test_example.py`).
+
+Run from the repository root with Python 3 (standard library only):
+
+```bash
+python3 11-MCPServerHandsOnLabs/applied-labs/r49-t026/example.py
+```
+
+Fixture calls evaluated:
+
+- `{"tool": "add", "arguments": {"a": 2, "b": 3}}` -> `5`
+- `{"tool": "multiply", "arguments": {"a": 2, "b": 3}}` -> `6`
+- `{"tool": "delete_table", "arguments": {"a": 2, "b": 3}}` -> structured `unknown_tool` error (no tool executed)
+- `{"tool": "add", "arguments": {"a": "2", "b": 3}}` -> structured `invalid_arguments` error (no tool executed)
+
+Expected output:
+
+```json
+{
+  "mode": "local_contract_fixture",
+  "equivalent": true,
+  "executed_tools_baseline": [
+    "add",
+    "multiply"
+  ],
+  "executed_tools_refactored": [
+    "add",
+    "multiply"
+  ],
+  "results": [
+    {
+      "ok": true,
+      "tool": "add",
+      "result": 5
+    },
+    {
+      "ok": true,
+      "tool": "multiply",
+      "result": 6
+    },
+    {
+      "ok": false,
+      "tool": "delete_table",
+      "error": {
+        "code": "unknown_tool",
+        "message": "Tool 'delete_table' is not in the allowlist."
+      }
+    },
+    {
+      "ok": false,
+      "tool": "add",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "Argument 'a' must be a finite number (int or float, not bool or str)."
+      }
+    }
+  ]
+}
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s 11-MCPServerHandsOnLabs/applied-labs/r49-t026 -p "test_*.py"
+```
+
 ## 🚀 Ready to Start?
 
 Begin your journey with **[Lab 00: Introduction to MCP Database Integration](./00-Introduction/README.md)**
