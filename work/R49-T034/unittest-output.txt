@@ -1,0 +1,8 @@
+test_fixture_cases_output (test_example.TestStdioFramingAdapter) ... ok
+test_malformed_json_yields_parse_error_and_stderr_diagnostic (test_example.TestStdioFramingAdapter) ... ok
+test_two_complete_lines_yield_two_messages_preserving_ids (test_example.TestStdioFramingAdapter) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

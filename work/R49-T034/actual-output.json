@@ -1,0 +1,28 @@
+{
+  "stdout_frames": [
+    {
+      "jsonrpc": "2.0",
+      "id": 101,
+      "status": "ok",
+      "method": "tools/list"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "req-2",
+      "status": "ok",
+      "method": "tools/call"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": null,
+      "status": "parse_error",
+      "error": {
+        "code": -32700,
+        "message": "Malformed JSON frame"
+      }
+    }
+  ],
+  "stderr_diagnostics": [
+    "diagnostic: line 3 parse failure (JSONDecodeError)"
+  ]
+}

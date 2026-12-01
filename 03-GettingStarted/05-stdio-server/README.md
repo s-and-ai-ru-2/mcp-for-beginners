@@ -563,6 +563,17 @@ Now that you've learned how to build MCP servers with the stdio transport, you c
 - **Advanced**: [MCP Security Best Practices](../../02-Security/README.md) - Implement security in your MCP servers
 - **Production**: [Deployment Strategies](../09-deployment/README.md) - Deploy your servers for production use
 
+## Applied Lab Extension (Simulated / Offline): Newline-Delimited Framing
+
+- **Lab files:** [applied-labs/r49-t034/README.md](applied-labs/r49-t034/README.md), [example.py](applied-labs/r49-t034/example.py), [test_example.py](applied-labs/r49-t034/test_example.py)
+- **Simulation notice:** Uses `LocalMemoryTransportAdapter` (`io.StringIO`) behind `TransportAdapter` instead of OS pipes or a live MCP subprocess; does not establish partial-chunk pipe reads or process-signal handling.
+- **Fixture:** Two valid NDJSON lines (`id: 101`, `id: "req-2"`) yield two preserved-ID responses on `stdout`; malformed JSON (`{not-valid-json`) yields a structured `parse_error` (`-32700`) on `stdout` and a diagnostic on `stderr`.
+- **Invocation:**
+  ```bash
+  python3 03-GettingStarted/05-stdio-server/applied-labs/r49-t034/example.py
+  python3 -m unittest discover -s 03-GettingStarted/05-stdio-server/applied-labs/r49-t034 -p "test_*.py"
+  ```
+
 ## Additional Resources
 
 - [MCP Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/) - Current specification
