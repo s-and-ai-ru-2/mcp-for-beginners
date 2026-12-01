@@ -614,6 +614,67 @@ class QueryCache:
         return hashlib.sha256(key_data.encode()).hexdigest()
 ```
 
+## Applied Lab — Capability Negotiation (Worked Example with Checks)
+
+This worked example illustrates **capability discovery, intersection, and feature gating** at the Protocol Layer before any business-logic dispatch occurs.
+
+- **Simulation & scope label:** Runs locally with Python 3 standard library only and simulated in-memory stub handlers (`simulated_handlers`) — no MCP `stdio`/HTTP transport, no FastMCP runtime, and no PostgreSQL or Azure service calls.
+- **Worked scenario:** Client advertises `["tools", "resources"]` and server advertises `["tools", "prompts"]`. Intersection yields `["tools"]`. Calling `"tools"` dispatches; calling `"resources"` is rejected (`"capability_not_negotiated"`) before dispatch.
+- **Lab guide & regression checks:** See [Applied Lab R49-T027](./applied-labs/r49-t027/README.md) (`11-MCPServerHandsOnLabs/01-Architecture/applied-labs/r49-t027/example.py` and `test_example.py`).
+
+Run from the repository root with Python 3 (standard library only):
+
+```bash
+python3 11-MCPServerHandsOnLabs/01-Architecture/applied-labs/r49-t027/example.py
+```
+
+Expected output:
+
+```json
+{
+  "mode": "local_simulation",
+  "client_capabilities": [
+    "tools",
+    "resources"
+  ],
+  "server_capabilities": [
+    "tools",
+    "prompts"
+  ],
+  "negotiated_capabilities": [
+    "tools"
+  ],
+  "executed_handlers": [
+    "tools"
+  ],
+  "calls": [
+    {
+      "ok": true,
+      "capability": "tools",
+      "status": "dispatched",
+      "result": {
+        "echo": {
+          "name": "get_sales_summary"
+        }
+      }
+    },
+    {
+      "ok": false,
+      "capability": "resources",
+      "status": "rejected",
+      "reason": "capability_not_negotiated",
+      "message": "Capability 'resources' was not negotiated for this session."
+    }
+  ]
+}
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s 11-MCPServerHandsOnLabs/01-Architecture/applied-labs/r49-t027 -p "test_*.py"
+```
+
 ## 🎯 Key Takeaways
 
 After completing this lab, you should understand:
