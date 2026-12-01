@@ -1,0 +1,10 @@
+test_boundary_empty_intersection_rejects_all (test_example.TestCapabilityNegotiationBoundary) ... ok
+test_contract_client_tools_resources_server_tools_prompts (test_example.TestCapabilityNegotiationBoundary) ... ok
+test_fixture_summary_matches_expected_decisions (test_example.TestCapabilityNegotiationBoundary) ... ok
+test_invalid_empty_or_unknown_capability (test_example.TestCapabilityNegotiationBoundary) ... ok
+test_smallest_valid_single_shared_capability (test_example.TestCapabilityNegotiationBoundary) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

@@ -1496,5 +1496,18 @@ Continue with **[Lab 08: Testing and Debugging](../08-Testing/README.md)** to:
 
 ---
 
+## Applied Lab Extension (Simulated / Offline): Capability Negotiation Boundary
+
+- **Lab files:** [applied-labs/r49-t031/README.md](applied-labs/r49-t031/README.md), [example.py](applied-labs/r49-t031/example.py), [test_example.py](applied-labs/r49-t031/test_example.py)
+- **Simulation notice:** Uses Python standard-library sets in memory to simulate capability intersection (`client_caps & server_caps`) and pre-dispatch gating; no live MCP transport, Azure OpenAI, or `pgvector` database is contacted.
+- **Fixture:** Client `{"tools", "resources"}`, Server `{"tools", "prompts"}` → negotiated `{"tools"}`. Calling `"tools"` dispatches (`status: "ok"`), while calling `"resources"` is rejected before dispatch (`status: "rejected"`, `dispatched: false`).
+- **Invocation:**
+  ```bash
+  python3 11-MCPServerHandsOnLabs/07-Semantic-Search/applied-labs/r49-t031/example.py
+  python3 -m unittest discover -s 11-MCPServerHandsOnLabs/07-Semantic-Search/applied-labs/r49-t031 -p "test_*.py"
+  ```
+
+---
+
 **Previous**: [Lab 06: Tool Development](../06-Tools/README.md)  
 **Next**: [Lab 08: Testing and Debugging](../08-Testing/README.md)

@@ -1,0 +1,45 @@
+{
+  "smallest_valid": {
+    "status": "ok",
+    "dispatched": true,
+    "capability": "tools",
+    "action": "semantic_search",
+    "negotiated": [
+      "tools"
+    ]
+  },
+  "primary_negotiated": [
+    "tools"
+  ],
+  "primary_tools_call": {
+    "status": "ok",
+    "dispatched": true,
+    "capability": "tools",
+    "action": "semantic_search",
+    "negotiated": [
+      "tools"
+    ]
+  },
+  "primary_resources_rejected": {
+    "status": "rejected",
+    "dispatched": false,
+    "capability": "resources",
+    "negotiated": [
+      "tools"
+    ],
+    "error": "Capability 'resources' was not negotiated."
+  },
+  "boundary_empty_intersection": {
+    "status": "rejected",
+    "dispatched": false,
+    "capability": "resources",
+    "negotiated": [],
+    "error": "Capability 'resources' was not negotiated."
+  },
+  "invalid_empty_capability": {
+    "status": "invalid",
+    "dispatched": false,
+    "capability": "",
+    "error": "Capability name must be a non-empty string."
+  }
+}
