@@ -166,6 +166,66 @@ By studying these implementations, you gain critical insights into:
 
 These examples collectively demonstrate that MCP is not merely a theoretical framework but a mature, production-ready protocol enabling practical solutions to complex business challenges. Whether you're building simple automation tools or sophisticated multi-agent systems, the patterns and approaches illustrated here provide a solid foundation for your own MCP projects.
 
+## Applied Lab — Typed Tool Dispatch (Scenario Assessment)
+
+This local contract fixture illustrates how an MCP server enforces **tool name** allowlisting, **argument schema** validation, **dispatch**, and **structured error envelopes**, paired with three scenario-assessment questions (output prediction, failure diagnosis, and boundary-policy choice) with rationales and executable checks.
+
+- **Simulation & scope label:** Runs offline with Python 3 standard library only (`FIXTURE_CALLS`) — no MCP `stdio`/HTTP transport, no Azure or external APIs, and no claims about real hardware, cloud services, or trained-model performance.
+- **Fixture & questions:** Dispatches `add(2, 3) -> 5` and `multiply(2, 3) -> 6`, rejects `delete_table` (`unknown_tool`) and `a = "2"` (`invalid_arguments`) with zero tool execution, and assesses output prediction, failure diagnosis, and boolean-rejection boundary policy.
+- **Lab guide & checks:** See [Applied Lab R49-T030](./applied-labs/r49-t030/README.md) (`09-CaseStudy/applied-labs/r49-t030/example.py` and `test_example.py`).
+
+Run from the repository root with Python 3 (standard library only):
+
+```bash
+python3 09-CaseStudy/applied-labs/r49-t030/example.py
+```
+
+Expected output:
+
+```json
+{
+  "mode": "local_contract_fixture",
+  "executed_tools": [
+    "add",
+    "multiply"
+  ],
+  "results": [
+    {
+      "ok": true,
+      "tool": "add",
+      "result": 5
+    },
+    {
+      "ok": true,
+      "tool": "multiply",
+      "result": 6
+    },
+    {
+      "ok": false,
+      "tool": "delete_table",
+      "error": {
+        "code": "unknown_tool",
+        "message": "Tool 'delete_table' is not in the allowlist."
+      }
+    },
+    {
+      "ok": false,
+      "tool": "add",
+      "error": {
+        "code": "invalid_arguments",
+        "message": "Argument 'a' must be a finite number (int or float, not bool or str)."
+      }
+    }
+  ]
+}
+```
+
+Run the automated checks:
+
+```bash
+python3 -m unittest discover -s 09-CaseStudy/applied-labs/r49-t030 -p "test_*.py"
+```
+
 ## Additional Resources
 
 - [Azure AI Travel Agents GitHub Repository](https://github.com/Azure-Samples/azure-ai-travel-agents)
